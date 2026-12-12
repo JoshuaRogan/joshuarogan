@@ -1,836 +1,331 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-US">
 <head>
-  <!-- Mark JS as available before paint so reveal-on-scroll can hide content.
-       Without JS, the .js class is never added and everything renders visible. -->
-  <script>document.documentElement.className += " js";</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joshua Rogan — Engineering Leader & Builder</title>
-  <meta name="description" content="Joshua Rogan is a hands-on senior engineering leader building shared UI platforms, developer systems, distributed teams, and ambitious independent products." />
-
-  <!-- Open Graph / social -->
-  <meta property="og:title" content="Joshua Rogan — Engineering Leader & Builder" />
-  <meta property="og:description" content="Hands-on senior engineering leader building shared UI platforms, developer systems, distributed teams, and ambitious independent products." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://i.imgur.com/vJ2pb5m.jpeg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:creator" content="@JoshuaRogan" />
-
-  <!-- Favicon: a little baseball -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23FBF8F1' stroke='%231a1714' stroke-width='3'/%3E%3Cpath d='M28 14 C40 32 40 68 28 86' fill='none' stroke='%23b4321e' stroke-width='3'/%3E%3Cpath d='M72 14 C60 32 60 68 72 86' fill='none' stroke='%23b4321e' stroke-width='3'/%3E%3C/svg%3E" />
-
-  <!-- Fonts: Fraunces (editorial display) + Hanken Grotesk (clean body/UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --paper:      #FBF8F1;
-      --paper-2:    #F4EFE3;
-      --ink:        #1A1714;
-      --ink-soft:   #4A443C;
-      --ink-faint:  #8A8174;
-      --line:       #D9D0BE;
-      --accent:     #B4321E; /* baseball-stitch vermillion */
-      --accent-dk:  #8A2415;
-      --display: "Fraunces", Georgia, serif;
-      --body:    "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-      --maxw: 1180px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joshua Rogan — Director of Publisher Engineering at JWX</title>
+  <meta name="description" content="I lead the global Publisher Engineering team at JWX. Explore our B2B video platform, my applied AI work, and the projects I build for friends and family.">
+  <meta name="theme-color" content="#f9f6ee">
+  <link rel="canonical" href="https://joshuarogan.com/">
+  <meta property="og:title" content="Joshua Rogan — Engineering leadership &amp; applied AI">
+  <meta property="og:description" content="Video platforms and AI tools at JWX. Baseball, photography and family projects after hours.">
+  <meta property="og:url" content="https://joshuarogan.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://joshuarogan.com/assets/preview.jpg">
+  <meta property="og:image:alt" content="Joshua Rogan, Director of Publisher Engineering at JWX, beside an illustrated camera, baseball, and three prints inspired by his photography.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@JoshuaRogan">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Joshua Rogan",
+      "alternateName": "Josh Rogan",
+      "url": "https://joshuarogan.com/",
+      "image": "https://joshuarogan.com/assets/portrait.webp",
+      "jobTitle": "Director of Publisher Engineering",
+      "worksFor": {"@type": "Organization", "name": "JWX", "url": "https://jwx.com/"},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Pittsburgh"},
+      "sameAs": ["https://www.linkedin.com/in/joshuarogan/", "https://github.com/JoshuaRogan", "https://photo.joshuarogan.com/"]
     }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-    body {
-      margin: 0;
-      background-color: var(--paper);
-      /* subtle paper grain */
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(180,50,30,0.05), transparent 42%),
-        radial-gradient(circle at 88% 0%,  rgba(26,23,20,0.04),  transparent 38%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      color: var(--ink);
-      font-family: var(--body);
-      font-size: 18px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent-dk); }
-
-    h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.04; margin: 0; }
-
-    ::selection { background: var(--accent); color: var(--paper); }
-
-    /* ---------------- Masthead ---------------- */
-    .masthead {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(251,248,241,0.82);
-      backdrop-filter: saturate(1.2) blur(10px);
-      -webkit-backdrop-filter: saturate(1.2) blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .masthead .wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 14px; padding-bottom: 14px; gap: 18px;
-    }
-    .brand {
-      font-family: var(--display); font-weight: 600; font-size: 1.18rem;
-      letter-spacing: 0.01em; color: var(--ink); white-space: nowrap;
-    }
-    .brand .dot { color: var(--accent); }
-    .topnav { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .topnav a {
-      font-family: var(--body); font-size: 0.74rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-soft);
-      position: relative; padding: 4px 0;
-    }
-    .topnav a::after {
-      content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
-      background: var(--accent); transition: width 0.25s ease;
-    }
-    .topnav a:hover { color: var(--ink); }
-    .topnav a:hover::after { width: 100%; }
-    .topnav a.cta { color: var(--accent); }
-    @media (max-width: 760px) { .topnav .hide-sm { display: none; } }
-
-    /* ---------------- Hero ---------------- */
-    .hero { padding: 78px 0 64px; border-bottom: 1px solid var(--line); }
-    .edition {
-      display: flex; align-items: center; gap: 14px;
-      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em;
-      color: var(--ink-faint); font-weight: 600; margin-bottom: 30px;
-    }
-    .edition .rule { flex: 1; height: 1px; background: var(--line); }
-
-    .hero-grid { display: grid; grid-template-columns: 1.55fr 0.9fr; gap: 56px; align-items: center; }
-    .hero h1 {
-      font-size: clamp(1.95rem, 7.2vw, 5.4rem);
-      letter-spacing: -0.02em; font-optical-sizing: auto;
-    }
-    .hero h1 .em { font-style: italic; color: var(--accent); }
-    .hero .lede {
-      margin-top: 26px; font-size: 1.16rem; max-width: 36ch; color: var(--ink-soft);
-      font-family: var(--body);
-    }
-    .hero .kicker {
-      font-family: var(--body); font-size: 0.78rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent);
-      margin-bottom: 18px;
-    }
-    .meta-row { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
-    .meta-row a.email { font-family: var(--display); font-style: italic; font-size: 1.15rem; }
-    .pills { display: flex; gap: 10px; flex-wrap: wrap; }
-    .pill {
-      font-family: var(--body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--ink-soft);
-      border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px;
-      background: var(--paper); transition: all 0.2s ease;
-    }
-    .pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    .portrait-frame { position: relative; justify-self: center; }
-    .portrait-frame::before {
-      content: ""; position: absolute; inset: 14px -14px -14px 14px;
-      border: 1px solid var(--accent); border-radius: 6px; z-index: 0;
-    }
-    .portrait {
-      position: relative; z-index: 1; width: min(340px, 70vw); aspect-ratio: 4/5;
-      object-fit: cover; border-radius: 6px; display: block;
-      filter: grayscale(0.18) contrast(1.02);
-      box-shadow: 0 24px 60px -28px rgba(26,23,20,0.5);
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .portrait-frame { order: -1; justify-self: start; }
-    }
-
-    /* ---------------- Section frame ---------------- */
-    section.block { padding: 80px 0; border-bottom: 1px solid var(--line); }
-    .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
-    .section-head .no {
-      font-family: var(--body); font-size: 0.74rem; font-weight: 700;
-      letter-spacing: 0.16em; color: var(--accent);
-    }
-    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: -0.015em; }
-    .section-intro { color: var(--ink-soft); max-width: 60ch; margin: 0 0 48px; font-size: 1.05rem; }
-
-    /* ---------------- Projects ---------------- */
-    .project {
-      display: grid; grid-template-columns: 200px 1fr; gap: 40px;
-      padding: 44px 0; border-top: 1px solid var(--line);
-    }
-    .js .project { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .project.in { opacity: 1; transform: none; }
-    .project:first-of-type { border-top: none; }
-    .project-rail { position: relative; }
-    .project-rail .idx {
-      font-family: var(--display); font-size: 3.4rem; font-weight: 300;
-      line-height: 1; color: var(--ink); display: block;
-    }
-    .project:hover .project-rail .idx { color: var(--accent); }
-    .project-rail .idx .x { color: var(--accent); }
-    .project-rail .tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-family: var(--body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--ink-faint);
-      border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px;
-    }
-
-    .project-body h3 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.01em;
-      display: inline-flex; align-items: baseline; gap: 12px;
-    }
-    .project-body h3 a { color: var(--ink); transition: color 0.2s ease; }
-    .project-body h3 a:hover { color: var(--accent); }
-    .project-body h3 .arrow {
-      font-family: var(--body); font-size: 1.1rem; color: var(--accent);
-      transition: transform 0.25s ease; display: inline-block;
-    }
-    .project:hover .project-body h3 .arrow { transform: translate(4px, -4px); }
-    .project-body .tagline {
-      font-family: var(--display); font-style: italic; font-size: 1.22rem;
-      color: var(--accent-dk); margin: 8px 0 16px;
-    }
-    .project-body p { margin: 0 0 14px; color: var(--ink-soft); max-width: 62ch; }
-    .project-body .visit {
-      font-family: var(--body); font-size: 0.78rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.12em;
-      display: inline-flex; align-items: center; gap: 7px; margin-top: 4px;
-    }
-    .project-body .visit::after { content: "↗"; }
-
-    @media (max-width: 720px) {
-      .project { grid-template-columns: 1fr; gap: 18px; padding: 36px 0; }
-      .project-rail { display: flex; align-items: center; gap: 18px; }
-      .project-rail .tags { margin-top: 0; }
-      .project-rail .idx { font-size: 2.4rem; }
-    }
-
-    /* ---------------- Work ---------------- */
-    .job { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 36px 0; border-top: 1px solid var(--line); }
-    .job:first-of-type { border-top: none; }
-    .job-meta .company { font-family: var(--display); font-size: 1.4rem; font-weight: 500; line-height: 1.1; }
-    .job-meta .company a { color: var(--ink); }
-    .job-meta .company a:hover { color: var(--accent); }
-    .job-meta .dates {
-      font-family: var(--body); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--ink-faint); margin-top: 8px;
-    }
-    .role-title {
-      font-family: var(--body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em;
-      text-transform: uppercase; color: var(--accent); margin: 22px 0 8px;
-    }
-    .role-title:first-child { margin-top: 0; }
-    .job ul { margin: 0 0 4px; padding-left: 20px; }
-    .job li { margin-bottom: 9px; color: var(--ink-soft); }
-    .job li ul { margin-top: 9px; }
-    .links-inline { margin-top: 14px; font-size: 0.92rem; }
-    .links-inline .lbl {
-      font-family: var(--body); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 6px;
-    }
-    .links-inline a { margin-right: 16px; line-height: 2; }
-    @media (max-width: 720px) { .job { grid-template-columns: 1fr; gap: 14px; padding: 30px 0; } }
-
-    /* ---------------- Skills ---------------- */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
-    .skill { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 20px 0; border-top: 1px solid var(--line); }
-    .skill .cat {
-      font-family: var(--body); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--accent); padding-top: 3px;
-    }
-    .skill .list { color: var(--ink-soft); font-size: 0.96rem; }
-    @media (max-width: 860px) { .skills-grid { grid-template-columns: 1fr; gap: 0; } }
-    @media (max-width: 480px) { .skill { grid-template-columns: 1fr; gap: 4px; } }
-
-    /* AI usage callout */
-    .ai-note {
-      border: 1px solid var(--line); border-left: 4px solid var(--accent);
-      border-radius: 6px; background: var(--paper-2);
-      padding: 30px 34px; margin: 0 0 44px;
-    }
-    .ai-note .label {
-      font-family: var(--body); font-size: 0.72rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 14px;
-    }
-    .ai-note p {
-      font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-      line-height: 1.35; color: var(--ink); margin: 0; max-width: 46ch;
-    }
-    .ai-note .providers { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .ai-note .providers .pill {
-      font-family: var(--body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--ink-soft);
-      border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px; background: var(--paper);
-    }
-    @media (max-width: 480px) { .ai-note { padding: 24px 22px; } }
-
-    /* ---------------- Footer ---------------- */
-    footer { padding: 64px 0 56px; }
-    .footer-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
-    footer .big {
-      font-family: var(--display); font-size: clamp(2rem, 5vw, 3.4rem);
-      letter-spacing: -0.02em; line-height: 1;
-    }
-    footer .big a { color: var(--ink); }
-    footer .big a:hover { color: var(--accent); }
-    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .footer-links a {
-      font-family: var(--body); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--ink-soft);
-    }
-    .footer-links a:hover { color: var(--accent); }
-    .colophon { margin-top: 38px; font-size: 0.78rem; color: var(--ink-faint); }
-
-    /* reveal helper for sections — only hidden when JS is present, so the page
-       still shows everything if JavaScript is disabled or fails to load. */
-    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* staggered hero load */
-    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-    .hero .anim { opacity: 0; animation: rise 0.8s cubic-bezier(.2,.7,.3,1) forwards; }
-    .hero .d1 { animation-delay: 0.05s; }
-    .hero .d2 { animation-delay: 0.18s; }
-    .hero .d3 { animation-delay: 0.31s; }
-    .hero .d4 { animation-delay: 0.44s; }
-    .hero .d5 { animation-delay: 0.57s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-      .project, .reveal { opacity: 1; transform: none; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
+  </script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M8 6l1.5-3h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.7" width="20" height="14.6" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M20.8 1.5H3.2c-.94 0-1.7.74-1.7 1.65v17.7c0 .91.76 1.65 1.7 1.65h17.6c.94 0 1.7-.74 1.7-1.65V3.15c0-.91-.76-1.65-1.7-1.65ZM7.73 19.4H4.58V9.34h3.15V19.4ZM6.15 8a1.83 1.83 0 1 1 0-3.66 1.83 1.83 0 0 1 0 3.66Zm13.26 11.4h-3.13v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.27-1.89 2.6v4.98H9.64V9.34h3.01v1.38h.05c.42-.79 1.44-1.63 2.97-1.63 3.17 0 3.74 2.09 3.74 4.81Z"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.11.78-.24.78-.55l-.01-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.17a10.94 10.94 0 0 1 5.76 0c2.2-1.48 3.16-1.17 3.16-1.17.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14l-.01 3.15c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
 
-  <!-- ============ MASTHEAD ============ -->
-  <header class="masthead">
-    <div class="wrap">
-      <span class="brand">Joshua Rogan<span class="dot">.</span></span>
-      <nav class="topnav">
+  <div class="opening">
+    <header class="masthead wrap">
+      <a class="monogram" href="#top" aria-label="Joshua Rogan, home"><img src="assets/monogram.svg" width="62" height="48" alt=""></a>
+      <nav aria-label="Main" id="nav">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#work" class="hide-sm">Work</a>
-        <a href="#skills" class="hide-sm">Skills</a>
-        <a href="https://github.com/JoshuaRogan" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/joshuarogan/" target="_blank" rel="noopener" class="hide-sm">LinkedIn</a>
-        <a href="/Joshua_Rogan_Resume.pdf" target="_blank" rel="noopener" class="cta">Résumé</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-    </div>
-  </header>
+      <a class="button resume" href="Joshua_Rogan_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in new tab)">Résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
+    </header>
+  </div>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="edition anim d1">
-        <span>Personal Portfolio</span>
-        <span class="rule"></span>
-        <span>Engineering &amp; Side Projects</span>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="frontispiece">
+        <img class="headshot" fetchpriority="high" src="assets/portrait.webp" width="1254" height="1254" alt="Joshua Rogan">
+        <img class="hero-art" src="assets/photographers-desk.webp" width="1536" height="1024" alt="An illustrated camera, a baseball, and prints based on my photographs of San Francisco, Sedona, and Bryce Canyon.">
       </div>
-      <div class="hero-grid">
-        <div>
-          <p class="kicker anim d2">Senior Engineering Manager · JWX</p>
-          <h1 class="anim d2">Building teams,<br />and <span class="em">building things</span> for the people I love.</h1>
-          <p class="lede anim d3">
-            Hands-on engineering leader with 16 years building consumer-facing platforms and seven
-            years leading distributed teams. I set technical direction for shared UI foundations,
-            reliability, performance, developer experience, and cross-platform clients at
-            billions-of-plays scale. Off the clock, I build ambitious products for friends and family.
-          </p>
-          <div class="meta-row anim d4">
-            <a class="email" href="mailto:JoshJRogan@gmail.com">JoshJRogan@gmail.com</a>
-          </div>
-          <div class="meta-row anim d5">
-            <div class="pills">
-              <a class="pill" href="#projects">Projects</a>
-              <a class="pill" href="https://www.linkedin.com/in/joshuarogan/" target="_blank" rel="noopener">LinkedIn</a>
-              <a class="pill" href="https://github.com/JoshuaRogan" target="_blank" rel="noopener">GitHub</a>
-              <a class="pill" href="https://photo.joshuarogan.com/" target="_blank" rel="noopener">Photography</a>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Director of Publisher Engineering <span class="role-at">at JWX</span></p>
+          <h1 id="name">Joshua Rogan<span>.</span></h1>
+          <p class="intro">I lead the global team behind JWX’s B2B SaaS platform for publishers. We build the web and native mobile apps they use to manage, stream, and monetize video.</p>
+          <div class="actions">
+            <a class="button primary" href="#work">Explore my work <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div class="social">
+              <a href="https://www.linkedin.com/in/joshuarogan/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+              <a href="https://github.com/JoshuaRogan" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+              <a href="mailto:JoshJRogan@gmail.com" aria-label="Email Joshua" title="Email Joshua"><svg aria-hidden="true"><use href="#mail"/></svg></a>
             </div>
           </div>
         </div>
-        <div class="portrait-frame anim d3">
-          <img class="portrait" src="https://i.imgur.com/vJ2pb5m.jpeg" alt="Joshua Rogan" loading="eager" />
+        <div class="location">
+          <span><svg aria-hidden="true"><use href="#pin"/></svg>Northeastern Pennsylvania</span>
+          <button class="photos-open" type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#camera"/></svg>Behind the artwork</button>
         </div>
       </div>
+    </section>
+
+    <div class="metrics">
+      <dl class="wrap" aria-label="Engineering experience and impact">
+        <div><dt>Years building software</dt><dd>16</dd></div>
+        <div><dt>Years leading teams</dt><dd>7</dd></div>
+        <div><dt>Monthly video plays</dt><dd>Billions</dd></div>
+        <div><dt>Reduction in release time</dt><dd>85<span>%</span></dd></div>
+      </dl>
     </div>
-  </section>
+    <section id="work" class="section work wrap" aria-labelledby="applied-ai">
+      <div class="heading">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="applied-ai">Applied AI at JWX<span>.</span></h2>
+      </div>
+      <div class="cases">
+        <div class="examples" aria-label="Studio demo and workflow examples">
+          <figure>
+            <a class="studio-demo" href="https://publisher-demos-da921f.gitlab.io/fandom/" target="_blank" rel="noopener noreferrer nofollow">
+              <img src="assets/fandom-awards.jpg" alt="The first-ever Fandom Awards, a video by JWX Studio" width="720" height="405" loading="lazy">
+              <div>
+                <span>7 stories · 21 videos</span>
+                <strong>Watch the Fandom demo</strong>
+                <svg aria-hidden="true"><use href="#external"/></svg>
+              </div>
+            </a>
+            <figcaption>JWX Studio turns Fandom stories into video</figcaption>
+          </figure>
+          <figure hidden>
+            <div class="scene">
+              <img src="assets/pittsburgh.webp" alt="Pittsburgh at night" loading="lazy" width="1450" height="759">
+              <div><span>Example search</span><strong>“Find Pittsburgh videos under two minutes.”</strong></div>
+            </div>
+            <dl class="outputs">
+              <div><dt>Keyword</dt><dd>Pittsburgh</dd></div>
+              <div><dt>Media</dt><dd>Video</dd></div>
+              <div><dt>Duration</dt><dd>&lt; 120 sec</dd></div>
+            </dl>
+            <figcaption>From plain English to checked filters</figcaption>
+          </figure>
+          <figure hidden>
+            <div class="scene">
+              <img src="assets/bay-bridge.webp" alt="The Bay Bridge at night" loading="lazy" width="920" height="1383">
+              <div><span>Engineering workflow</span><strong>From a Slack thread to a Jira ticket</strong></div>
+            </div>
+            <ol class="outputs">
+              <li>Agent drafts</li><li>Engineer reviews</li><li>Team approves</li>
+            </ol>
+            <figcaption>A person decides what changes</figcaption>
+          </figure>
+          <figure hidden>
+            <div class="scene">
+              <img src="assets/doubleday.webp" alt="The iron gate at Doubleday Field" loading="lazy" width="1250" height="1250">
+              <div><span>Example caption</span><strong>“The entrance to Doubleday Field”</strong></div>
+            </div>
+            <div class="outputs review-note">Does the frame support the description?</div>
+            <figcaption>A question for the reviewer</figcaption>
+          </figure>
+        </div>
+        <div class="case-list">
+          <details open name="case">
+            <summary><span class="number">01</span><h3>Studio Transformation Agents</h3><span class="toggle" aria-hidden="true"></span></summary>
+            <div class="case-text">
+              <p>An editor with a finished article can turn it into a narrated story, a podcast, or a video. I led delivery of the JWX Studio beta, from the APIs that run each transformation to the screen where editors review the result before publishing.</p>
+              <a class="text-link" href="https://docs.jwplayer.com/platform/docs/jwx-studio-transformation-agents">Read the JWX product guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </details>
+          <details name="case">
+            <summary><span class="number">02</span><h3>Natural-language media search</h3><span class="toggle" aria-hidden="true"></span></summary>
+            <div class="case-text">
+              <p>I built and shipped a way for publishers to search their media libraries in plain English. A model translates the request into filters, and code checks them before they reach the media API.</p>
+              <p>I used real search patterns to compare accuracy, response time, and cost. I kept a separate set of searches out of prompt development so I could tell whether a change helped on unfamiliar requests.</p>
+            </div>
+          </details>
+          <details name="case">
+            <summary><span class="number">03</span><h3>Agents for engineering teams</h3><span class="toggle" aria-hidden="true"></span></summary>
+            <div class="case-text">
+              <p>A Slack bot I built for my team grew into a web and Slack tool used by three engineering groups. It brings together standups, Jira tickets, and code reviews so we can see where a project is stuck. Engineers approve proposed ticket changes.</p>
+              <p>I built the shared Amazon Bedrock gateway behind it so we could use OpenAI and Anthropic models through one interface and track costs by model.</p>
+            </div>
+          </details>
+          <details name="case">
+            <summary><span class="number">04</span><h3>Model evaluation &amp; testing</h3><span class="toggle" aria-hidden="true"></span></summary>
+            <div class="case-text">
+              <p>Does seeing frames from a video help a model describe it? In my tests, the extra images helped only when the transcript was missing. I built a system to compare generated metadata offline, measure agreement between model judges, and route examples to people for review.</p>
+              <p>I also prototyped a browser agent that writes a test while exploring a video player. The team can replay the resulting script without another model call.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="block" id="projects">
+    <section id="experience" class="section career" aria-labelledby="career-title">
+      <div class="wrap split">
+        <div class="heading">
+          <p class="eyebrow">Career</p>
+          <h2 id="career-title">Experience<span>.</span></h2>
+          <a class="text-link" href="Joshua_Rogan_Resume.pdf" target="_blank" rel="noopener">View résumé <span class="small">PDF</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <div class="positions">
+          <article>
+            <div class="company"><h3><a href="https://jwx.com/">JWX</a></h3><span>2023 – Present</span></div>
+            <p class="position">Director of Publisher Engineering</p>
+            <p class="previous">Previously Senior Engineering Manager</p>
+            <p>I lead Publisher Engineering globally at JWX. My teams build the core services behind our B2B SaaS platform and the web and native mobile applications publishers use to run their video businesses.</p>
+            <p>I set technical direction for three teams across the US and Europe. Our browser player, client APIs, and native iOS and Android libraries support billions of video plays a month. I still write specifications and production code, most recently for our AI tools.</p>
+            <p>We cut average release time from 20 days to about three. I also separated operational metrics from product analytics so engineers could diagnose playback problems as they happened.</p>
+            <details>
+              <summary>Integration &amp; team development <span class="toggle" aria-hidden="true"></span></summary>
+              <p>I led technical integration through the JW Player and Connatix merger and two acquisitions. I worked with engineering leaders to decide which systems to share and how to bring the teams together.</p>
+              <p>I designed a company-wide review process so managers could compare expectations at each level and give engineers clearer guidance on career growth. I also lead AI adoption in publisher engineering, from early planning to production debugging.</p>
+            </details>
+          </article>
+          <article>
+            <div class="company"><h3><a href="https://www.fandom.com/">Fandom</a></h3><span>2016 – 2023</span></div>
+            <p class="position">Engineering Manager</p>
+            <p class="previous">Previously Staff / Senior Software Engineer</p>
+            <p>I led nine engineers across three teams building discovery, video, and experimentation tools for a platform with 300 million monthly visitors. We brought the video hub, news reader, and TV recommendation app onto a shared frontend platform.</p>
+            <details>
+              <summary>From staff engineer to manager <span class="toggle" aria-hidden="true"></span></summary>
+              <p>I led technical work on browser experiments, personalization, and video. I also helped build Fandom’s React replacement for MediaWiki and an editorial platform that let teams launch new publications quickly.</p>
+              <p>When I moved into management in 2019, I hired across regions and coached engineers into leadership roles. I kept working on the tools we used to measure client performance across products.</p>
+            </details>
+          </article>
+          <article>
+            <div class="company"><h3>Independent consulting</h3><span>2010 – Present</span></div>
+            <p>I’ve built player management software for a San Francisco Giants affiliate, advised the University of Scranton on a content migration, and worked with the Howard Hughes Medical Institute on an <a class="inline" href="https://media.hhmi.org/biointeractive/click/population-genetics-explorer/index">interactive genetics explorer</a>.</p>
+          </article>
+          <article>
+            <div class="company"><h3>Earlier engineering roles</h3><span>2014 – 2016</span></div>
+            <details>
+              <summary>Fireman Creative &amp; research software <span class="toggle" aria-hidden="true"></span></summary>
+              <p>At Fireman Creative, I took client sites from design to production and introduced container deployments and automated recovery.</p>
+              <p>For the Pittsburgh Quantum Repository Group, I built a 3D molecule viewer with Python and WebGL. At Pittsburgh Genetics, I built a simulator that used Web Workers to run calculations in parallel for students and faculty at multiple universities.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="section projects wrap" aria-labelledby="projects-title">
+      <div class="heading">
+        <p class="eyebrow">Independent projects</p>
+        <h2 id="projects-title">After hours<span>.</span></h2>
+      </div>
+      <div class="featured">
+        <a href="https://dingers-mlb.netlify.app/" class="project">
+          <div class="cover"><img src="assets/doubleday.webp" loading="lazy" alt="My photograph of the entrance to Doubleday Field in Cooperstown" width="1250" height="1250"></div>
+          <h3>Dinger League<svg aria-hidden="true"><use href="#external"/></svg></h3>
+          <p>My friends and I have our own rules for fantasy baseball, so I built our league from scratch. Live MLB data feeds the standings, AI-written recaps, and a little friendly trash talk.</p>
+        </a>
+        <a href="https://milkyway.joshuarogan.com/" class="project">
+          <div class="cover"><img src="assets/bryce.webp" loading="lazy" alt="The Milky Way over Bryce Canyon, Utah" width="1200" height="1500"></div>
+          <h3>Milky Way Tonight<svg aria-hidden="true"><use href="#external"/></svg></h3>
+          <p>I took this photo at Bryce Canyon. Back home in Pennsylvania, I built a tool that checks cloud cover, darkness, and the position of the galactic core before I pack my camera.</p>
+        </a>
+        <a href="https://photo.joshuarogan.com/" class="project">
+          <div class="cover"><img src="assets/cathedral.webp" loading="lazy" alt="Sunset seen from Cathedral Trail, Sedona" width="1250" height="782"></div>
+          <h3>Rogan Photography<svg aria-hidden="true"><use href="#external"/></svg></h3>
+          <p>My camera comes with me to ballparks, on hikes, and out after dark. My photography portfolio brings together landscapes, wildlife, portraits, and sports.</p>
+        </a>
+      </div>
+      <div class="other-projects">
+        <a href="https://offseason.joshuarogan.com/situations"><h3>Offseason Playbook</h3><p>Young players read the field, choose a play, and see it unfold.</p><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://force-projection.vercel.app/"><h3>Force Projection</h3><p>A multiplayer strategy game with a TypeScript rules engine and simulated matches to test game balance.</p><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://mlb.joshuarogan.com/"><h3>MLB Power Rankings</h3><p>Elo ratings and simulated seasons put a number on each team’s playoff chances.</p><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://geo.joshuarogan.com/"><h3>GeoQuest</h3><p>An ad-free geography game for learning countries, capitals, and US states.</p><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://stocks.joshuarogan.com/"><h3>Stocks for Kids</h3><p>A way for the kids in my family to follow the shares I give them.</p><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="wrap bio">
+        <figure class="portrait">
+          <img src="assets/joshua-rogan.webp" width="880" height="1128" loading="lazy" alt="Joshua Rogan">
+        </figure>
+        <div>
+          <p class="eyebrow">About me</p>
+          <h2 id="about-title">I’m Josh<span>.</span></h2>
+          <p class="lead">My favorite side projects start with someone I know.</p>
+          <p>At a baseball or softball game, I’m usually behind the camera. I built the Offseason Playbook for my niece and nephew so they could practice the decisions that happen before the ball reaches them. Do I field it, cover a base, or back up the play?</p>
+          <p>The prints beside my portrait are based on photographs I took in San Francisco, Sedona, and Bryce Canyon. I studied computer science at the University of Pittsburgh, then worked at Fandom in San Francisco. These days, I call northeastern Pennsylvania home.</p>
+          <a class="text-link" href="https://photo.joshuarogan.com/">Visit Rogan Photography <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="wrap" id="skills">
+        <details class="tools">
+          <summary>Technical skills <span class="toggle" aria-hidden="true"></span></summary>
+          <div class="toolset">
+            <div><h3>Product &amp; client</h3><p>TypeScript, JavaScript, React, Next.js, Redux, WebGL, streaming video, Webpack, Rollup</p></div>
+            <div><h3>Backend &amp; data</h3><p>Node.js, Python, Java, GraphQL, PostgreSQL, MySQL, MongoDB, Snowflake, Elasticsearch</p></div>
+            <div><h3>Applied AI</h3><p>Amazon Bedrock, OpenAI and Anthropic APIs, tool calling, retrieval, embeddings, model evaluation, human review</p></div>
+            <div><h3>Infrastructure</h3><p>AWS, GCP, Kubernetes, Jenkins, CI/CD, Grafana, Prometheus, Kibana</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="no">01 / Selected Work</span>
-      </div>
-      <h2 class="section-head reveal" style="display:block; font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:18px;">Things I&rsquo;ve built for fun.</h2>
-      <p class="section-intro reveal">
-        A running collection of side projects — most of them born from a love of baseball, a soft spot
-        for teaching kids, or the simple urge to make something useful for my family. All designed,
-        built, and shipped by me.
-      </p>
-
-      <!-- 01 Dingers -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">1</span></span>
-          <div class="tags">
-            <span class="tag">Official MLB API</span>
-            <span class="tag">LLMs / AI</span>
-            <span class="tag">Fantasy</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="https://dingers-mlb.netlify.app/" target="_blank" rel="noopener">Dingers — MLB Fantasy League <span class="arrow">↗</span></a></h3>
-          <p class="tagline">A fantasy baseball league with a brain of its own.</p>
-          <p>
-            A completely custom-built fantasy league for a tight-knit group of friends — no off-the-shelf
-            platform, every rule and scoring wrinkle built from scratch. It pulls live data straight from
-            the <strong>official MLB APIs</strong>, so standings, box scores, and player stats update with
-            the real season.
-          </p>
-          <p>
-            What makes it different: <strong>advanced AI and LLMs</strong> power the personality of the
-            league — generating matchup previews, weekly recaps, playful trash talk, and narrative
-            storylines on top of a deep layer of detailed, sabermetric-flavored stats. It turns a spreadsheet
-            of numbers into a living, fun environment that feels like its own little corner of the baseball internet.
-          </p>
-          <a class="visit" href="https://dingers-mlb.netlify.app/" target="_blank" rel="noopener">Visit Dingers</a>
-        </div>
-      </article>
-
-      <!-- 02 Power Rankings -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">2</span></span>
-          <div class="tags">
-            <span class="tag">Elo Ratings</span>
-            <span class="tag">Monte Carlo</span>
-            <span class="tag">Predictive Modeling</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="http://mlb.joshuarogan.com/" target="_blank" rel="noopener">MLB Power Rankings &amp; Predictions <span class="arrow">↗</span></a></h3>
-          <p class="tagline">FiveThirtyEight&rsquo;s playbook, rebuilt for every MLB team.</p>
-          <p>
-            A standings-prediction engine modeled on the classic <strong>538 / FiveThirtyEight methodology</strong>.
-            Each team carries a dynamic <strong>Elo power rating</strong> that rises and falls game-by-game based on
-            opponent strength, margin, and home-field — a single number that captures who&rsquo;s actually good right now,
-            not just who got lucky.
-          </p>
-          <p>
-            From there it runs <strong>thousands of Monte Carlo simulations</strong> of the rest of the season to produce
-            projected win totals, division-title odds, wild-card chances, and full playoff probabilities. The result is a
-            data-driven, constantly updating crystal ball for the entire league — the kind of analytical rigor front
-            offices pay for, built as a labor of love.
-          </p>
-          <a class="visit" href="http://mlb.joshuarogan.com/" target="_blank" rel="noopener">View the rankings</a>
-        </div>
-      </article>
-
-      <!-- 03 Stocks for Kids -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">3</span></span>
-          <div class="tags">
-            <span class="tag">Finance Data</span>
-            <span class="tag">Education</span>
-            <span class="tag">Data Viz</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="https://stocks.joshuarogan.com/" target="_blank" rel="noopener">Stocks for Kids <span class="arrow">↗</span></a></h3>
-          <p class="tagline">Gifting investments — and a head start on financial literacy.</p>
-          <p>
-            When I give stock to the kids in my family as a gift, this is how we track it. <strong>Stocks for Kids</strong>
-            turns each gift into a simple, friendly dashboard where a child can watch the value of <em>their</em> shares grow
-            over time, see how the market moves, and start to understand compounding and ownership long before a finance class
-            ever gets to them.
-          </p>
-          <p>
-            It pulls real market pricing to keep portfolios current and presents it in language and visuals a kid can actually
-            follow — making an abstract concept feel personal, tangible, and a little bit magical every time the number ticks up.
-          </p>
-          <a class="visit" href="https://stocks.joshuarogan.com/" target="_blank" rel="noopener">See how it works</a>
-        </div>
-      </article>
-
-      <!-- 04 Geo -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">4</span></span>
-          <div class="tags">
-            <span class="tag">Geography</span>
-            <span class="tag">Kid-Safe</span>
-            <span class="tag">No Ads</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="https://geo.joshuarogan.com/" target="_blank" rel="noopener">Geo — A Geography Game for Kids <span class="arrow">↗</span></a></h3>
-          <p class="tagline">Learn the world and the 50 states. No ads, ever.</p>
-          <p>
-            An interactive geography game built so kids can learn world and U.S. geography through play — locating countries,
-            capitals, and states in a clean, encouraging interface. It&rsquo;s designed to reward curiosity and make memorization
-            feel like a game instead of a quiz.
-          </p>
-          <p>
-            Most importantly, it&rsquo;s <strong>completely free of ads and tracking</strong>. I built it because I wanted my own
-            kids and family to have a safe, distraction-free place to learn — no pop-ups, no upsells, no creepy data collection.
-            Just geography.
-          </p>
-          <a class="visit" href="https://geo.joshuarogan.com/" target="_blank" rel="noopener">Play Geo</a>
-        </div>
-      </article>
-
-      <!-- 05 Force Projection -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">5</span></span>
-          <div class="tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">Next.js</span>
-            <span class="tag">Deterministic Engine</span>
-            <span class="tag">Monte Carlo</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="https://force-projection.vercel.app/" target="_blank" rel="noopener">Force Projection <span class="arrow">↗</span></a></h3>
-          <p class="tagline">A full strategy board game you can play online with friends.</p>
-          <p>
-            <strong>Force Projection</strong> is a complete 1–4 player strategy game built as a TypeScript monorepo with a Next.js
-            and React client, an isolated deterministic rules engine, shared validation, online play, and automated opponents.
-          </p>
-          <p>
-            Seeded simulations and a Monte Carlo balance harness test faction win rates, strategy viability, and snowballing across
-            thousands of automated games. The digital prototype is now evolving toward a physical board game through playtesting.
-          </p>
-          <a class="visit" href="https://force-projection.vercel.app/" target="_blank" rel="noopener">Play Force Projection</a>
-        </div>
-      </article>
-
-      <!-- 06 Photography -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">6</span></span>
-          <div class="tags">
-            <span class="tag">Photography</span>
-            <span class="tag">Small Business</span>
-            <span class="tag">Portfolio</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="http://photo.joshuarogan.com/" target="_blank" rel="noopener">Rogan Photography <span class="arrow">↗</span></a></h3>
-          <p class="tagline">The side of me that lives behind the lens.</p>
-          <p>
-            The home for my personal photography business — a curated portfolio of the work I shoot on the side. Photography is one
-            of my favorite ways to slow down and pay attention, and this site is where that work lives and where clients can find me.
-          </p>
-          <p>
-            From editing in Lightroom to building the site itself, it&rsquo;s a fully self-run little business and creative outlet.
-          </p>
-          <a class="visit" href="http://photo.joshuarogan.com/" target="_blank" rel="noopener">View the gallery</a>
-        </div>
-      </article>
-
-      <!-- 07 Milky Way Tonight -->
-      <article class="project">
-        <div class="project-rail">
-          <span class="idx">0<span class="x">7</span></span>
-          <div class="tags">
-            <span class="tag">Astronomy</span>
-            <span class="tag">Weather API</span>
-            <span class="tag">Dark Skies</span>
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><a href="https://milkyway.joshuarogan.com/" target="_blank" rel="noopener">Milky Way Tonight <span class="arrow">↗</span></a></h3>
-          <p class="tagline">Should I drive to a dark-sky site tonight? Hour by hour.</p>
-          <p>
-            A practical guide for catching the galactic core from northeastern Pennsylvania. It scores
-            <strong>hour-by-hour viewing conditions</strong> for Clarks Summit and five nearby dark-sky sites —
-            cloud cover, darkness, and when the Milky Way is actually above the horizon — so you know whether
-            it&rsquo;s worth packing the camera and heading out.
-          </p>
-          <p>
-            Forecasts come straight from <strong>api.weather.gov</strong>, with live satellite cloud cover and
-            radar layered on top as a last-minute gut check before you drive. Built for the nights when clear
-            skies and a dark ridge line are all you need.
-          </p>
-          <a class="visit" href="https://milkyway.joshuarogan.com/" target="_blank" rel="noopener">Check tonight&rsquo;s skies</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ WORK ============ -->
-  <section class="block" id="work">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="no">02 / Career</span>
-      </div>
-      <h2 class="section-head reveal" style="display:block; font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:18px;">Work experience.</h2>
-      <p class="section-intro reveal">
-        Sixteen years building software and seven years leading engineering organizations — from
-        full-stack consulting to UI platforms behind hundreds of millions of users and billions of video plays.
-      </p>
-
-      <!-- JWX (formerly JW Player / Connatix) -->
-      <div class="job reveal">
-        <div class="job-meta">
-          <div class="company"><a href="https://jwx.com/" target="_blank" rel="noopener">JW Player / Connatix (now JWX)</a></div>
-          <div class="dates">2023 — Present</div>
-        </div>
-        <div>
-          <div class="role-title">Sr. Engineering Manager</div>
-          <ul>
-            <li>Lead and grow a distributed organization of 10 engineers across the US and Europe, including an engineering manager responsible for native iOS and Android libraries. Set technical direction for shared UI foundations, client APIs, reliability, performance, and developer experience across video players powering billions of monthly plays.</li>
-            <li>Cut mean time to release for a large, mature client platform from 20 days to approximately 3 — about an 85% reduction — establishing a credible path to continuous deployment and enabling faster, lower-friction delivery.</li>
-            <li>Separated engineering observability from product analytics, enabling engineers to add metrics and operational dimensions quickly, diagnose production issues in real time, and control data costs.</li>
-            <li>Own the TypeScript and JavaScript browser player, native wrappers, and monetization systems spanning ad scheduling, RPM, and CPM; turned an ambiguous growth mandate into an A/B-test backlog and aligned product and engineering execution.</li>
-            <li>Led end-to-end delivery of <a href="https://docs.jwplayer.com/platform/docs/jwx-studio-transformation-agents" target="_blank" rel="noopener">JWX Studio Transformation Agents</a> across backend APIs and publisher-facing frontend workflows, using generative AI to turn articles into audio, podcasts, and video and transform video for vertical channels; adopted by publishers including Forbes.</li>
-            <li>Drove technical integration across the 2024 JW Player–Connatix merger and the 2026 Aug X Labs and True Anthem acquisitions, partnering closely with CTOs and engineering leaders to integrate teams and systems, align roadmaps, and reuse capabilities across the combined companies.</li>
-            <li>Designed and implemented a company-wide engineering calibration cycle to standardize leveling expectations, drive transparent assessments, and support talent development across the org.</li>
-            <li>Built an LLM-powered knowledge Slackbot and AI-assisted async-standup dashboard that expose cross-team work and delivery bottlenecks; serve as publisher-department AI ambassador, driving practical experimentation for globally distributed teams.</li>
-          </ul>
+      <p class="eyebrow">Contact</p>
+      <div class="contact-line">
+        <h2>Get in touch<span>.</span></h2>
+        <div class="email">
+          <a href="mailto:JoshJRogan@gmail.com">JoshJRogan@gmail.com <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <button class="copy" type="button" aria-label="Copy email address" title="Copy email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <span class="status" role="status"></span>
         </div>
       </div>
-
-      <!-- Fandom -->
-      <div class="job reveal">
-        <div class="job-meta">
-          <div class="company"><a href="https://www.fandom.com/about" target="_blank" rel="noopener">Fandom</a></div>
-          <div class="dates">Jul 2016 — 2023</div>
+      <div class="footer-line">
+        <small>© <span id="year">2026</span> Joshua Rogan</small>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/joshuarogan/">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/JoshuaRogan">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://photo.joshuarogan.com/">Photography <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="Joshua_Rogan_Resume.pdf" target="_blank" rel="noopener">Résumé <svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
-        <div>
-          <div class="role-title">Engineering Manager · 2019–2023</div>
-          <ul>
-            <li>Led nine engineers across three teams focused on discovery, video, experimentation, and engagement for products serving 300M monthly unique visitors.</li>
-            <li>Set and executed a shared frontend-platform strategy across a video hub, news aggregator, TV recommendation experience, editorial products, and other consumer applications, standardizing tooling and technology across three teams.</li>
-            <li>Expanded client-side performance and observability strategy, giving engineers faster access to operational metrics while partnering with product and engineering leadership on long-term platform investments.</li>
-            <li>Hired global talent and developed engineers into leadership roles through individualized coaching and business-aligned growth plans.</li>
-          </ul>
-          <div class="role-title">Staff Engineer · 2016–2019</div>
-          <ul>
-            <li>Technical lead for a browser experimentation platform, a client-side data-management toolkit for personalization, and the video platform.</li>
-            <li>Built a fast-to-market editorial platform and Fandom&rsquo;s React replacement of MediaWiki.</li>
-            <li>Unified client-side performance and analytics systems and led code-sharing groups for new technology and engineering patterns.</li>
-          </ul>
-          <div class="links-inline">
-            <span class="lbl">Shipped</span>
-            <a href="https://www.fandom.com/fancentral/home" target="_blank" rel="noopener">Centralized Content App (2023)</a>
-            <a href="https://www.fandom.com/video" target="_blank" rel="noopener">Canonical Video Platform (2022)</a>
-            <a href="https://www.fandom.com/trivia" target="_blank" rel="noopener">Trivia App (2022)</a>
-            <a href="https://bingebot.fandom.com/" target="_blank" rel="noopener">TV Recommendation App (2021)</a>
-            <a href="https://www.fandom.com/" target="_blank" rel="noopener">Editorial Platform (2020)</a>
-            <a href="https://starwars.fandom.com/wiki/Luke_Skywalker" target="_blank" rel="noopener">MediaWiki Platform</a>
-          </div>
-        </div>
+        <a href="#top" class="back" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-
-      <!-- Fireman Creative -->
-      <div class="job reveal">
-        <div class="job-meta">
-          <div class="company">Fireman Creative</div>
-          <div class="dates">Jul 2015 — Jul 2016</div>
-        </div>
-        <div>
-          <div class="role-title">Full Stack Software Engineer</div>
-          <ul>
-            <li>Independently led several web projects from design to production, collaborating with clients and designers on a consistent look and feel.</li>
-            <li>Generated monthly SEO and analytics reports, and created a new container-based deployment process that greatly sped up development flows.</li>
-            <li>Implemented automated alerts and scripts to restart crashed applications and servers.</li>
-          </ul>
-          <div class="links-inline">
-            <span class="lbl">Projects</span>
-            <a href="https://ae7.com/" target="_blank" rel="noopener">AE7</a>
-            <a href="https://jccpgh.org/" target="_blank" rel="noopener">JCC Pittsburgh</a>
-            <a href="http://contedesign.net/" target="_blank" rel="noopener">Conte Design</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PQR -->
-      <div class="job reveal">
-        <div class="job-meta">
-          <div class="company">Pittsburgh Quantum Repository Group</div>
-          <div class="dates">Jan 2015 — Jan 2016</div>
-        </div>
-        <div>
-          <div class="role-title">Full Stack Software Engineer</div>
-          <ul>
-            <li>Built a Python-powered front-end application to display the largest molecule database, using WebGL for 3D molecule visualizations.</li>
-            <li>Built and maintained a MongoDB server.</li>
-          </ul>
-          <div class="links-inline">
-            <span class="lbl">Links</span>
-            <a href="https://pqr.pitt.edu/mol/XLYOFNOQVPJJNP-UHFFFAOYSA-N" target="_blank" rel="noopener">Database App</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pittsburgh Genetics -->
-      <div class="job reveal">
-        <div class="job-meta">
-          <div class="company">Pittsburgh Genetics</div>
-          <div class="dates">Oct 2014 — Jan 2016</div>
-        </div>
-        <div>
-          <div class="role-title">Full Stack Software Engineer</div>
-          <ul>
-            <li>Built a genetic population simulator web application used by students and professors across the US.
-              <ul>
-                <li>Teaching tool adopted across multiple universities.</li>
-                <li>Used multithreaded web workers to speed up simultaneous math calculations.</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="links-inline">
-            <span class="lbl">Links</span>
-            <a href="https://eloquent-williams-76e898.netlify.app/" target="_blank" rel="noopener">Population Simulator</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Independent Consultant -->
-      <div class="job reveal">
-        <div class="job-meta">
-          <div class="company">Independent Consultant</div>
-          <div class="dates">Jan 2010 — Present</div>
-        </div>
-        <div>
-          <div class="role-title">Full Stack Software Engineer</div>
-          <ul>
-            <li>(2024) Worked with the Howard Hughes Medical Institute building tools for <a href="https://media.hhmi.org/biointeractive/click/population-genetics-explorer/index" target="_blank" rel="noopener">expanding the understanding of genetics</a>.</li>
-            <li>(2014–2019) Worked with professional baseball teams, writers, students, and professors to build web applications.
-              <ul>
-                <li>Built a CMS for San Francisco Giants affiliate team player management.</li>
-                <li>Built tools to automate audio uploads for a blogger.</li>
-              </ul>
-            </li>
-            <li>(2013) Advised faculty and staff at the University of Scranton as a technical consultant — migrating years of content to a CMS and proposing a Learning Management System.</li>
-          </ul>
-          <div class="links-inline">
-            <span class="lbl">Links</span>
-            <a href="http://efnback.droplet.joshuarogan.com/" target="_blank" rel="noopener">UPMC Study Application</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="block" id="skills">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="no">03 / Toolbox</span>
-      </div>
-      <h2 class="section-head reveal" style="display:block; font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:18px;">Skill sets.</h2>
-      <p class="section-intro reveal">
-        The tech I reach for across the stack — from frontend and infrastructure to data engineering,
-        analytics, and design.
-      </p>
-
-      <div class="ai-note reveal">
-        <div class="label">Working with AI</div>
-        <p>
-          AI helped me turn projects I had carried for years into real products. I use models from
-          OpenAI, Google, Anthropic, and xAI as engineering and creative collaborators, choosing the
-          right system for the work rather than treating any one model as the answer. I believe this
-          leverage will create far more entrepreneurs and &ldquo;companies of one&rdquo; — but only if the
-          systems people build on are reliable, understandable, and worthy of their trust.
-        </p>
-        <div class="providers">
-          <span class="pill">OpenAI</span>
-          <span class="pill">Google Gemini</span>
-          <span class="pill">Anthropic</span>
-          <span class="pill">Grok (xAI)</span>
-        </div>
-      </div>
-
-      <div class="skills-grid reveal">
-        <div class="skill">
-          <div class="cat">Frontend</div>
-          <div class="list">JavaScript, TypeScript, React, Next.js, Redux, Webpack, Rollup, Immutable, Styled Components, Yarn, IndexedDB, LocalStorage, streaming video, WebGL, Web Workers.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Backend</div>
-          <div class="list">Node.js, Java (Gradle, Guice, Jackson, Jersey, Jooq, Liquibase), Python, PHP (Laravel, Composer, WP), RabbitMQ, Memcached, Algolia.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Data / DB</div>
-          <div class="list">MySQL, MongoDB, GraphQL, Neo4J.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Analytics</div>
-          <div class="list">Athena, Google Analytics, Mode, Qlik.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Ops</div>
-          <div class="list">Kubernetes, AWS, GCP, Jenkins, Travis CI, Kibana, Grafana, Prometheus, Varnish Control Language.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">AI / LLMs</div>
-          <div class="list">OpenAI, Google Gemini, Anthropic Claude, Grok (xAI) APIs; prompt engineering, function/tool calling, RAG, embeddings, and agentic workflows — wired into Discord bots, generated children&rsquo;s books, and MLB apps.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Data Eng / ML</div>
-          <div class="list">scikit-learn, TensorFlow, Pandas, Jupyter Notebook.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Design</div>
-          <div class="list">Figma, Zeplin, Sketch, Canva, LucidChart.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Misc</div>
-          <div class="list">Agile, Jira, Photoshop, Lightroom, Premiere Pro.</div>
-        </div>
-        <div class="skill">
-          <div class="cat">Off the Clock</div>
-          <div class="list">Photography, woodworking, board games, disc golf, and baseball.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="big">Let&rsquo;s talk.<br /><a href="mailto:JoshJRogan@gmail.com">JoshJRogan@gmail.com</a></div>
-        <div class="footer-links">
-          <a href="/Joshua_Rogan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-          <a href="https://www.linkedin.com/in/joshuarogan/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/JoshuaRogan" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://photo.joshuarogan.com/" target="_blank" rel="noopener">Photography</a>
-        </div>
-      </div>
-      <p class="colophon">© <span id="year">2026</span> Joshua Rogan · Designed &amp; built by hand. Made between innings.</p>
     </div>
   </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Scroll-reveal for sections and projects
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-
-    document.querySelectorAll(".reveal, .project").forEach(function (el) { obs.observe(el); });
-  </script>
+  <dialog class="gallery" aria-labelledby="photo-title">
+    <div class="gallery-head">
+      <h2 id="photo-title">Behind the artwork</h2>
+      <button class="close" type="button" aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <figure>
+      <img alt="">
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <div class="gallery-nav">
+      <button type="button" aria-label="Previous photograph"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span></span>
+      <button type="button" aria-label="Next photograph"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>
